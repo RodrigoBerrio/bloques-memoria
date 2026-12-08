@@ -45,5 +45,22 @@ public class Partida implements Serializable {
         this.intentosJuego = 0;
     }
 
+    //getter, para que controller lea el juego (partida)
 
+
+    public Nivel getNivel() {
+        return nivel;
+    }
+
+    public List<Bloque> getBloques() {
+        return bloques;
+    }
+
+    public EstadoTurno getEstado() {
+        return estado;
+    }
+
+    public int getIntentosJuego() {
+        return intentosJuego;
+    }
 }
