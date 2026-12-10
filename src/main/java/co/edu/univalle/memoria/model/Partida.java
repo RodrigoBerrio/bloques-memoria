@@ -20,6 +20,8 @@ public class Partida implements Serializable {
     private final List<Bloque> bloques;
     private EstadoTurno estado;
     private int intentosJuego;
+    private int posicionPrimero;
+    private int posicionSegundo;
 
     //Constructor que prepara el tablero nuevo para el nivel elegido
 
@@ -43,6 +45,8 @@ public class Partida implements Serializable {
         //Estado inicial del juego
         this.estado = EstadoTurno.ESPERANDO_PRIMER_BLOQUE;
         this.intentosJuego = 0;
+        this.posicionPrimero = -1;     //Valor centinela, significa no hay bloque volteado
+        this.posicionSegundo = -1;
     }
 
     //getter, para que controller lea el juego (partida)
@@ -63,4 +67,52 @@ public class Partida implements Serializable {
     public int getIntentosJuego() {
         return intentosJuego;
     }
+
+    public boolean seleccionarBloque(int posicion) {
+
+        //en pausa, el clic se ignora
+        if (!estado.permitirSeleccionar()) {
+            return false;
+        }
+
+        Bloque bloqueElegido = bloques.get(posicion);
+
+        //Bloque emparejado, no cuenta como jugada
+        if (bloqueElegido.isEmparejado()) {
+            return false;
+        }
+        //Primer bloque del turno, tenerlo ahi hasta que llegue el segundo
+        if (estado == EstadoTurno.ESPERANDO_PRIMER_BLOQUE) {
+            posicionPrimero = posicion;
+            estado = EstadoTurno.ESPERANDO_SEGUNDO_BLOQUE;
+            return true;
+        }
+
+        //Segundo bloque del turno, el mismo bloque otra vez, no  cuenta como jugada
+        if (posicion == posicionPrimero) {
+            return false;
+        }
+
+        //Recordar el segundo y sumar el intento
+        posicionSegundo = posicion;
+        intentosJuego = intentosJuego + 1;
+
+
+        Bloque primerBloque = bloques.get(posicionPrimero);
+        Bloque segundoBloque = bloques.get(posicionSegundo);
+        if (primerBloque.coincideCon(segundoBloque)) {
+            // Coinciden: quedan emparejados y empieza un nuevo turno
+            primerBloque.marcarEmparejado();
+            segundoBloque.marcarEmparejado();
+            posicionPrimero = -1;
+            posicionSegundo = -1;
+            estado = EstadoTurno.ESPERANDO_PRIMER_BLOQUE;
+        } else {
+            // No coinciden: pausa (el controlador los ocultará después de 1 s)
+            estado = EstadoTurno.EN_PAUSA;
+        }
+        return true;
+    }
+
+
 }
