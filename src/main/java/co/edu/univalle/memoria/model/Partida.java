@@ -114,5 +114,58 @@ public class Partida implements Serializable {
         return true;
     }
 
+    //terminar la pausa, se oculktadn los dos bloques que no coinciden
+    public void terminarPausa() {
+        if (estado == EstadoTurno.EN_PAUSA) {
+            posicionPrimero = -1;
+            posicionSegundo = -1;
+            estado = EstadoTurno.ESPERANDO_PRIMER_BLOQUE;
+        }
+    }
+
+    public boolean estaVisible(int posicion) {
+        Bloque bloque = bloques.get(posicion);
+        if (bloque.isEmparejado()) {
+            return true;             // pareja encontrada, siempre visible
+        }
+        if (posicion == posicionPrimero) {
+            return true;             // primer bloque volteado del turno
+        }
+        if (posicion == posicionSegundo) {
+            return true;             // segundo bloque volteado del turno
+        }
+        return false;                // en cualquier otro caso, ocultese
+    }
+
+    //parejas encontradas, se calculan contando los bloques que se emparejan
+    public int getParejasEncontradas() {
+        int emparejados = 0;
+        for (Bloque bloque : bloques) {
+            if (bloque.isEmparejado()) {
+                emparejados = emparejados + 1;
+            }
+        }
+        return emparejados / 2;
+
+    }
+
+    //Se pregunta si se encontraron todas las parejas
+    public boolean estaTerminada() {
+        if (getParejasEncontradas() == nivel.getTotalParejas()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    //Se pregunta si se puede guardar entre intentos y con la partida corriendo
+    public boolean puedeGuardarse() {
+        if (estado.permitirGuardar() && !estaTerminada()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
 
 }
