@@ -9,6 +9,11 @@ public enum EstadoTurno {
     ESPERANDO_SEGUNDO_BLOQUE,
     EN_PAUSA;
 
+    /**
+     * Indica si en este momento del turno se puede seleccionar un bloque.
+     * Durante la pausa,es decir, dos bloques no coincidieron) los clics se ignoran
+     * @return true si el estado no es EN_PAUSA, flase si está en pausa
+     */
     public boolean permitirSeleccionar() {
         if (this != EN_PAUSA) {
             return true;        //NO ESTA EN PAUSA
