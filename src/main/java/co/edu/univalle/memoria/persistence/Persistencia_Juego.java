@@ -23,11 +23,17 @@ public class Persistencia_Juego {
     public Partida cargarJuego() throws IOException, ClassNotFoundException {
         //Se abre el archivo para leer, se cierra solo al terminar
         try (ObjectInputStream entrada = new ObjectInputStream(Files.newInputStream(RUTA))) {
-            //lee los bytes , construir el objeto y avisar a Java que es una Partida
-            Partida partida = (Partida) entrada.readObject();
 
-            //Retornar a quien la pidió
-            return partida;
+            Object leido = entrada.readObject();
+            //lee los bytes , construir el objeto y avisar a Java que es una Partida
+            if (leido instanceof Partida){
+                Partida partida = (Partida) leido;
+
+                //Retornar a quien la pidió
+                return partida;
+            }else {
+                throw new IOException("El archivo no tiene partida correcta");
+            }
         }
     }
 
