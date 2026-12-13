@@ -4,5 +4,6 @@ module co.edu.univalle.memoria {
 
 
     opens co.edu.univalle.memoria to javafx.fxml;
+    opens co.edu.univalle.memoria.controller to javafx.fxml;
     exports co.edu.univalle.memoria;
 }
