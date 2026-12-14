@@ -29,9 +29,9 @@
                <children>
                   <Label text="Nivel" />
                   <ComboBox fx:id="cmbNivel" prefWidth="150.0" promptText="Elige un nivel" />
-                  <Button fx:id="btnNuevaPartida" mnemonicParsing="false" text="Nueva partida" />
-                  <Button fx:id="btnGuardarPartida" disable="true" mnemonicParsing="false" text="Guardar partida" />
-                  <Button fx:id="btnContinuarPartida" mnemonicParsing="false" text="Continuar partida" />
+                  <Button fx:id="btnNuevaPartida" mnemonicParsing="false" onAction="#onNuevaPartida" text="Nueva partida" />
+                  <Button fx:id="btnGuardarPartida" disable="true" mnemonicParsing="false" onAction="#onGuardarPartida" text="Guardar partida" />
+                  <Button fx:id="btnContinuarPartida" mnemonicParsing="false" onAction="#onContinuarPartida" text="Continuar partida" />
                </children>
             </HBox>
          </children>
